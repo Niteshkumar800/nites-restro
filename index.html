@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nitesh Restro | Order Food Online</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">Nitesh Restro</h1>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#kart">Kart</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <div class="burger" id="burger">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home Section -->
+    <section id="home" class="section home-section">
+      <h2>Welcome to Nitesh Restro!</h2>
+      <p>Delicious food delivered fresh to your doorstep. Explore our menu and order now.</p>
+    </section>
+
+    <!-- Kart Section (Cart summary) -->
+    <section id="kart" class="section kart-section">
+      <h2>🛒 Your Cart</h2>
+      <ul id="cart-items"></ul>
+      <p><strong>Total: ₹<span id="total">0</span></strong></p>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="section order-section">
+      <h2>🍽️ Place Your Order</h2>
+
+      <div class="order-content">
+        <!-- Menu -->
+        <div class="menu">
+          <h3>Menu</h3>
+          <div class="menu-item">
+            <img src="images/paneer-butter-masala.jpg" alt="Paneer Butter Masala" />
+            <div>
+              <h4>Paneer Butter Masala</h4>
+              <p>₹180</p>
+            </div>
+            <button onclick="addToCart('Paneer Butter Masala', 180)">Add</button>
+          </div>
+
+          <div class="menu-item">
+            <img src="images/veg-biryani.jpg" alt="Veg Biryani" />
+            <div>
+              <h4>Veg Biryani</h4>
+              <p>₹150</p>
+            </div>
+            <button onclick="addToCart('Veg Biryani', 150)">Add</button>
+          </div>
+
+          <!-- Add more items similarly -->
+        </div>
+
+        <!-- Customer Details + Payment -->
+        <div class="customer-details">
+          <h3>Customer Details & Delivery Address</h3>
+          <form id="customer-form" onsubmit="event.preventDefault(); placeOrder();">
+            <label>
+              Name:<br />
+              <input type="text" id="cust-name" required placeholder="Your full name" />
+            </label><br /><br />
+
+            <label>
+              Phone Number:<br />
+              <input type="tel" id="cust-phone" pattern="[0-9]{10}" required placeholder="10-digit mobile number" />
+            </label><br /><br />
+
+            <label>
+              Email:<br />
+              <input type="email" id="cust-email" required placeholder="example@mail.com" />
+            </label><br /><br />
+
+            <label>
+              Delivery Address:<br />
+              <textarea id="cust-address" rows="3" required placeholder="Street, Area, City, Pincode"></textarea>
+            </label><br /><br />
+
+            <h3>Payment Method</h3>
+            <label><input type="radio" name="payment" value="COD" checked /> Cash on Delivery</label><br />
+            <label><input type="radio" name="payment" value="UPI" /> UPI (QR)</label><br /><br />
+
+            <button type="submit">✅ Place Order</button>
+          </form>
+          <p id="order-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="section contact-section">
+      <h2>Contact Us</h2>
+      <p>Email: info@niteshrestro.com</p>
+      <p>Phone: +91 9876543210</p>
+      <p>Address: 123, Food Street, Ranchi, Jharkhand</p>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about-section">
+      <h2>About Nitesh Restro</h2>
+      <p>At Nitesh Restro, we serve fresh and delicious food with love. Established in 2023, we strive to bring authentic tastes to your table.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Nitesh Restro. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Responsive nav burger toggle
+    const burger = document.getElementById('burger');
+    const navLinks = document.querySelector('.nav-links');
+
+    burger.addEventListener('click', () => {
+      navLinks.classList.toggle('nav-active');
+      burger.classList.toggle('toggle');
+    });
+  </script>
+</body>
+</html>
